@@ -150,19 +150,25 @@ is `toolkit/api.js` in https://github.com/einesdebutxaca/einesdebutxaca):
 ```js
 import {
 	addMember,
+	allLogsForTopic,
 	blobUrl,
 	createOperation,
 	createSpace,
+	getLog,
+	getLogByTimestamp,
+	getMembers,
 	joinSpace,
 	listTopics,
 	me,
 	myKeyBundle,
 	onEphemeral,
+	onMembersChanged,
+	onNewOperations,
 	removeMember,
 	sendEphemeral,
-	subscribeLogs,
-	subscribeMembers,
 	topic,
+	topicLogs,
+	topicMembers,
 } from './__api.js';
 ```
 
@@ -177,10 +183,24 @@ import {
   operation's hash, or rejects if the tool's rules refuse it. To be about
   other operations, such as the item an edit changes, put their hashes in the
   payload.
-- `subscribeLogs(topicId, onLogs)` calls `onLogs` with the topic's logs, now and
-  after each change, and returns a function that stops it. There is one log
-  per author, `{ author, ops }`, with that author's valid operations oldest
-  first. An operation is `{ hash, author, timestamp, type, payload }`.
+- `topicLogs(topicId, onLogs)` follows everything in a topic: it calls
+  `onLogs` with all its logs once it has read them, and again after each
+  change, and returns a function that stops it. A log is
+  `{ logId, author, ops }`, one author's valid operations oldest first; an
+  author may have more than one. An operation is
+  `{ hash, author, timestamp, type, payload, logId, position }`. There is no
+  order between logs: sort by `timestamp`, then `hash`, for one that is the
+  same on every device.
+- To read only part of a topic, such as the newest of a long chat, use what
+  `topicLogs` is made of. `allLogsForTopic(topicId)` resolves with
+  `{ logId, author, length }[]`. `getLog(topicId, logId, start, end)`
+  resolves with that log's operations at positions `start` up to, not
+  including, `end`. `getLogByTimestamp(topicId, logId, startTimestamp,
+  endTimestamp)` resolves with those in that time, in microseconds as
+  `op.timestamp` is, with `null` for no limit on a side.
+  `onNewOperations(onNew)` calls `onNew` with
+  `{ topicId, logId, author, length }` each time a log has new operations,
+  `length` being how many it holds now.
 - `me()` resolves with the id of the person using the tool: the `author` of
   the operations they write and their `member` id in private topics. Compare
   it with `op.author` to tell which operations are theirs, such as to mark
@@ -231,9 +251,12 @@ or write; everyone else sees nothing, not even on the mailbox.
   remove others).
 - `removeMember(topicId, member)`: what is written from then on is out of their
   reach.
-- `subscribeMembers(topicId, onMembers)` calls `onMembers` with
-  `{ member, access }[]` now and after each change. `member` is the same id as
-  an operation's `author`.
+- `topicMembers(topicId, onMembers)` follows who is in it: it calls
+  `onMembers` with `{ member, access }[]` once it has read them, and again
+  after each change, and returns a function that stops it. `member` is the
+  same id as an operation's `author`. It is made of `getMembers(topicId)`,
+  which resolves with them as they are now, and `onMembersChanged(onChanged)`,
+  which calls `onChanged` with `{ topicId }` each time they change.
 
 Data only ever grows: there is no update or delete. To change or remove
 something, publish another operation that says so (for example `remove-item`
