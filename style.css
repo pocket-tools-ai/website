@@ -89,15 +89,30 @@ header {
 
 @media (max-width: 419px) {
 	.button.small {
-		padding: 7px 13px;
-		font-size: 0.875rem;
+		padding: 6px 11px;
+		font-size: 0.8125rem;
+	}
+
+	.brand {
+		gap: 8px;
+		font-size: 0.9375rem;
+	}
+
+	.brand img {
+		width: 26px;
+		height: 26px;
 	}
 }
 
-/* On the narrowest phones the logo stands for the name, so the header fits. */
-@media (max-width: 379px) {
-	.brand-name {
-		display: none;
+@media (max-width: 339px) {
+	header {
+		gap: 8px;
+		padding-inline: 12px;
+	}
+
+	.button.small {
+		padding: 5px 9px;
+		font-size: 0.75rem;
 	}
 }
 
