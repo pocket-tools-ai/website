@@ -88,6 +88,12 @@ header {
 }
 
 @media (max-width: 419px) {
+	.landing header,
+	.landing main,
+	.landing footer {
+		padding-inline: 18px;
+	}
+
 	.button.small {
 		padding: 6px 11px;
 		font-size: 0.8125rem;
@@ -105,9 +111,14 @@ header {
 }
 
 @media (max-width: 339px) {
+	.landing header,
+	.landing main,
+	.landing footer {
+		padding-inline: 12px;
+	}
+
 	header {
 		gap: 8px;
-		padding-inline: 12px;
 	}
 
 	.button.small {
@@ -291,13 +302,26 @@ footer {
    tighter and the phone's list card shorter, so the bubbles and the mic,
    the point of the drawing, show without scrolling. */
 @media (max-width: 819px) {
+	/* The hero sits in the middle of what the screen has left, so the space
+	   around it splits evenly instead of collecting above the footer. */
 	body.landing main {
-		padding-top: 24px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding-top: 32px;
+		padding-bottom: 32px;
+	}
+
+	header,
+	main,
+	footer {
+		padding-inline: 22px;
 	}
 
 	.hero {
 		gap: 24px;
 		text-align: center;
+		padding-bottom: 0;
 	}
 
 	.hero h1 {
