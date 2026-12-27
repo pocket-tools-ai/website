@@ -240,23 +240,40 @@ footer {
 	margin-top: 28px;
 }
 
-/* Stacked, on a phone: centred, with the drawn phone under the text. */
+/* Stacked, on a phone: centred, with the drawn phone under the text. It is
+   tighter and the phone's list card shorter, so the bubbles and the mic,
+   the point of the drawing, show without scrolling. */
 @media (max-width: 819px) {
+	body.landing main {
+		padding-top: 24px;
+	}
+
 	.hero {
-		gap: 32px;
+		gap: 24px;
 		text-align: center;
+	}
+
+	.hero h1 {
+		font-size: clamp(1.875rem, 8vw, 2.5rem);
+		margin-bottom: 12px;
 	}
 
 	.hero .lead {
 		margin-inline: auto;
+		margin-bottom: 0;
 	}
 
 	.hero .actions {
 		justify-content: center;
+		margin: 20px 0 0;
 	}
 
 	.hero .phone {
 		text-align: start;
+	}
+
+	.hero .phone-screen {
+		height: 400px;
 	}
 }
 
