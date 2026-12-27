@@ -268,13 +268,14 @@ footer {
 	}
 }
 
-/* A drawing of the app's home screen, "Les meves eines". */
+/* A drawing of the app's voice editor: the tool takes shape in the card
+   while the person asks for it out loud. */
 .phone {
-	--screen: #fbfaff;
+	--screen: #e4e2f0;
+	--card: #fbfaff;
 	--screen-text: #1b1f3b;
 	--screen-muted: #5c6079;
-	--bar: #efeef8;
-	--pill: #dfe2fb;
+	--control: #cfcde0;
 	justify-self: center;
 	width: 272px;
 	padding: 10px;
@@ -284,7 +285,6 @@ footer {
 }
 
 .phone-screen {
-	position: relative;
 	display: flex;
 	flex-direction: column;
 	height: 500px;
@@ -311,84 +311,177 @@ footer {
 	opacity: 0.7;
 }
 
-.phone-title {
-	margin: 22px 20px 18px;
-	font-size: 1.375rem;
-	font-weight: 500;
+.editor-card {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 12px 10px 0;
+	padding: 20px 18px;
+	border-radius: 20px;
+	background: var(--card);
+	box-shadow: 0 4px 12px rgba(27, 31, 59, 0.12);
+	-webkit-mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.15) 90%);
+	mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.15) 90%);
 }
 
-.phone-tools {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 18px 4px;
+.sketch-title {
+	width: 55%;
+	height: 12px;
+	margin-bottom: 4px;
+	border-radius: 6px;
+	background: #c9cbe4;
+}
+
+.sketch-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.sketch-row i {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	border: 2px solid #c9cbe4;
+	border-radius: 5px;
+}
+
+.sketch-row b {
+	height: 8px;
+	border-radius: 4px;
+	background: #dfe0f0;
+}
+
+.editor-chat {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 14px 10px 10px;
+	font-size: 0.8125rem;
+	line-height: 1.35;
+}
+
+.bubble {
+	max-width: 82%;
 	margin: 0;
-	padding: 0 12px;
-	list-style: none;
-	font-size: 0.75rem;
-	text-align: center;
+	padding: 8px 12px;
+	border-radius: 16px;
 }
 
-.phone-tools li {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 6px;
+.bubble.app {
+	align-self: flex-start;
+	background: var(--card);
+	border-bottom-left-radius: 4px;
 }
 
-.phone-tools img {
-	width: 52px;
-	height: 52px;
-	border-radius: 14px;
+.bubble.person {
+	align-self: flex-end;
+	background: var(--navy);
+	color: #ffffff;
+	border-bottom-right-radius: 4px;
 }
 
-.phone-add {
-	position: absolute;
-	right: 16px;
-	bottom: 76px;
-	display: grid;
-	place-items: center;
-	width: 46px;
-	height: 46px;
-	border-radius: 14px;
-	background: var(--pill);
-	font-size: 1.5rem;
-	line-height: 1;
-	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-}
-
-.phone-tabs {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	margin-top: auto;
-	padding: 8px 4px 14px;
-	background: var(--bar);
-	font-size: 0.6875rem;
-	color: var(--screen-muted);
-	text-align: center;
-}
-
-.phone-tab {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 3px;
-}
-
-.phone-tab svg {
-	width: 40px;
-	height: 26px;
-	padding: 4px 10px;
-	border-radius: 999px;
+.wave {
+	display: block;
+	width: 22px;
+	height: 12px;
+	margin-bottom: 4px;
 	fill: none;
-	stroke: currentColor;
+	stroke: var(--orange);
 	stroke-width: 2;
-	stroke-linejoin: round;
 	stroke-linecap: round;
 }
 
-.phone-tab.current svg {
-	background: var(--pill);
-	color: var(--screen-text);
+.editor-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 6px 10px 16px;
+}
+
+.editor-bar svg {
+	width: 20px;
+	height: 20px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.editor-bar .filled {
+	fill: currentColor;
+}
+
+.round,
+.mode {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 999px;
+	background: var(--control);
+}
+
+.round {
+	width: 38px;
+	height: 38px;
+}
+
+.mode {
+	height: 42px;
+	padding-right: 12px;
+	gap: 8px;
+}
+
+.mic {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	margin: -3px 0 -3px -3px;
+	border-radius: 50%;
+	background: var(--orange);
+	color: var(--navy);
+}
+
+.mic svg {
+	width: 22px;
+	height: 22px;
+}
+
+.mic::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	border: 2px solid var(--orange);
+	animation: listening 1.8s ease-out infinite;
+}
+
+@keyframes listening {
+	from {
+		transform: scale(1);
+		opacity: 0.8;
+	}
+	to {
+		transform: scale(1.7);
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mic::before {
+		animation: none;
+		transform: scale(1.25);
+		opacity: 0.4;
+	}
+}
+
+.keys {
+	display: grid;
+	color: var(--screen-muted);
 }
 
 /* Download page */
