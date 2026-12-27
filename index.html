@@ -4,7 +4,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Eines de Butxaca</title>
-		<meta name="description" content="Petites eines per a la teva butxaca. Fes-les amb el teu agent de programació i instal·la-les escanejant un codi." />
+		<meta name="description" content="Petites eines per a la teva butxaca. Demana-les a l'app, fes-les teves i comparteix-les amb qui vulguis." />
 		<meta property="og:title" content="Eines de Butxaca" />
 		<meta property="og:description" content="Petites eines per a la teva butxaca." />
 		<meta property="og:url" content="https://einesdebutxaca.cat/" />
@@ -23,33 +23,70 @@
 		</header>
 		<main>
 			<section class="hero">
-				<img class="hero-logo" src="/icon.svg" alt="" width="128" height="128" />
-				<h1>Eines de Butxaca</h1>
-				<p class="promise" data-i18n="tagline">Petites eines per a la teva butxaca.</p>
-				<p class="lead" data-i18n="lead">Eines petites per al dia a dia, que crees parlant amb l'app i comparteixes amb qui vulguis.</p>
-				<div class="actions">
-					<a class="button big" href="/download/" data-i18n="get_download">Descarrega l'app</a>
+				<div class="hero-text">
+					<h1 data-i18n="tagline">Petites eines per a la teva butxaca.</h1>
+					<p class="lead" data-i18n="lead">Demana a l'app l'eina que necessites, parlant o escrivint. Fes-la teva i comparteix-la amb qui vulguis.</p>
+					<div class="actions">
+						<a class="button big" href="/download/" data-i18n="get_download">Descarrega l'app</a>
+					</div>
+				</div>
+				<div class="phone" aria-hidden="true">
+					<div class="phone-screen">
+						<div class="phone-status"><span>9:41</span><span class="phone-signal"></span></div>
+						<p class="phone-title" data-i18n="phone_title">Les meves eines</p>
+						<ul class="phone-tools">
+							<li><img src="/tools/tasks.svg" alt="" width="48" height="48" /><span data-i18n="tool_tasks">Tasques</span></li>
+							<li><img src="/tools/expenses.svg" alt="" width="48" height="48" /><span data-i18n="tool_expenses">Despeses</span></li>
+							<li><img src="/tools/recipes.svg" alt="" width="48" height="48" /><span data-i18n="tool_recipes">Receptes</span></li>
+							<li><img src="/tools/pantry.svg" alt="" width="48" height="48" /><span data-i18n="tool_pantry">Rebost</span></li>
+							<li><img src="/tools/habits.svg" alt="" width="48" height="48" /><span data-i18n="tool_habits">Hàbits</span></li>
+							<li><img src="/tools/bookings.svg" alt="" width="48" height="48" /><span data-i18n="tool_bookings">Reserves</span></li>
+						</ul>
+						<span class="phone-add">+</span>
+						<nav class="phone-tabs">
+							<span class="phone-tab current"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg><span data-i18n="phone_home">Inici</span></span>
+							<span class="phone-tab"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 14h4l2 3h4l2-3h4M12 7v6M9 10l3 3 3-3" /></svg><span data-i18n="phone_proposals">Propostes</span></span>
+							<span class="phone-tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg><span data-i18n="phone_settings">Configuració</span></span>
+						</nav>
+					</div>
 				</div>
 			</section>
 
-			<ol class="steps">
-				<li class="card">
-					<span class="step-number" aria-hidden="true">1</span>
-					<h3 data-i18n="make_title">Demana-la</h3>
-					<p data-i18n="make_body">Explica a l'app què necessites, parlant o escrivint, i te la fa.</p>
+			<section class="examples">
+				<h2 data-i18n="examples_title">Eines que pots fer</h2>
+				<ul class="tool-cards">
+				<li class="card tool-card">
+					<img src="/tools/tasks.svg" alt="" width="56" height="56" />
+					<h3 data-i18n="tool_tasks">Tasques</h3>
+					<p data-i18n="tool_tasks_line">Una llista compartida que tothom pot anar marcant.</p>
 				</li>
-				<li class="card">
-					<span class="step-number" aria-hidden="true">2</span>
-					<h3 data-i18n="install_title">Fes-la teva</h3>
-					<p data-i18n="install_body">Canvia el que vulguis de qualsevol eina, encara que no l'hagis feta tu.</p>
+				<li class="card tool-card">
+					<img src="/tools/expenses.svg" alt="" width="56" height="56" />
+					<h3 data-i18n="tool_expenses">Despeses</h3>
+					<p data-i18n="tool_expenses_line">Qui ha pagat què al pis o de viatge, i qui deu a qui.</p>
 				</li>
-				<li class="card">
-					<span class="step-number" aria-hidden="true">3</span>
-					<h3 data-i18n="share_title">Comparteix-la</h3>
-					<p data-i18n="share_body">Envia l'enllaç a qui vulguis i feu-la servir junts, al mòbil o a l'ordinador.</p>
+				<li class="card tool-card">
+					<img src="/tools/recipes.svg" alt="" width="56" height="56" />
+					<h3 data-i18n="tool_recipes">Receptes</h3>
+					<p data-i18n="tool_recipes_line">Un receptari per a tota la família, amb fotos i passos.</p>
 				</li>
-			</ol>
-
+				<li class="card tool-card">
+					<img src="/tools/pantry.svg" alt="" width="56" height="56" />
+					<h3 data-i18n="tool_pantry">Rebost</h3>
+					<p data-i18n="tool_pantry_line">Què hi ha a casa, què caduca aviat i què s'ha acabat.</p>
+				</li>
+				<li class="card tool-card">
+					<img src="/tools/habits.svg" alt="" width="56" height="56" />
+					<h3 data-i18n="tool_habits">Hàbits</h3>
+					<p data-i18n="tool_habits_line">Els teus hàbits de cada dia, amb ratxes.</p>
+				</li>
+				<li class="card tool-card">
+					<img src="/tools/bookings.svg" alt="" width="56" height="56" />
+					<h3 data-i18n="tool_bookings">Reserves</h3>
+					<p data-i18n="tool_bookings_line">Reserva la bugaderia, el cotxe o la pista sense trepitjar-vos.</p>
+				</li>
+				</ul>
+			</section>
 		</main>
 		<footer data-i18n="footer">Eines de Butxaca</footer>
 		<script src="/site.js"></script>
