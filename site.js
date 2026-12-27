@@ -1,5 +1,6 @@
 // Pages are written in Catalan; this swaps in English when the visitor prefers
-// it, and on install/ hands the tool link to the app.
+// it, and on install/ hands the tool link to the app. download.js calls
+// applyLanguage() again for the text it adds.
 
 const english = {
 	tagline: 'Little tools for your pocket.',
@@ -11,7 +12,20 @@ const english = {
 	install_body:
 		"When the tool is ready, the agent gives you a QR code. Scan it with your phone's camera and it opens in Eines de Butxaca.",
 	get_title: 'Get the app',
-	get_body: 'Coming soon to Android, iOS and desktop.',
+	get_body: 'For Android, Mac, Windows and Linux.',
+	get_download: 'Download the app',
+	download_title: 'Download Eines de Butxaca',
+	download_loading: 'Finding the version for your device…',
+	download_all: 'All platforms',
+	download_mac_arm_sub: 'M1 or later',
+	download_installer: 'Installer',
+	download_for_windows: 'Download for Windows',
+	download_for_linux: 'Download for Linux',
+	download_for_android: 'Download for Android',
+	download_ios_soon: 'Coming soon to iPhone and iPad.',
+	download_soon: 'Soon you will be able to download it here.',
+	download_on_github: 'Download it from GitHub',
+	download_every_version: 'Every version',
 	tool_title: 'A tool for your pocket',
 	tool_body: 'Open it with Eines de Butxaca to start using it.',
 	tool_open: 'Open in the app',

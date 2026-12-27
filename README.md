@@ -44,6 +44,12 @@ Replace the placeholders:
 - `.well-known/apple-app-site-association`: replace `TEAMID` with the Apple Developer Team ID.
   The iOS app also needs the `applinks:einesdebutxaca.cat` Associated Domains entitlement.
 
+## Download page
+
+`download/` asks GitHub for the newest published release of pocket-tools-ai/pocket-tools
+(`release.yml` there makes them as drafts) and matches its assets by name in `download.js`. If
+the release workflow changes how the builds are named, update the patterns there.
+
 ## Running locally
 
 ```sh

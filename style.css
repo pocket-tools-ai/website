@@ -161,3 +161,88 @@ a.code {
 	color: var(--accent);
 	text-decoration: none;
 }
+
+.actions .button {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	text-align: center;
+}
+
+.button small {
+	display: block;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	opacity: 0.85;
+}
+
+.primary {
+	min-height: 72px;
+}
+
+details {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	margin-bottom: 8px;
+	overflow: hidden;
+}
+
+summary {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+
+summary::-webkit-details-marker {
+	display: none;
+}
+
+summary::after {
+	content: '▾';
+	margin-inline-start: auto;
+	color: var(--muted);
+	transition: transform 0.2s;
+}
+
+details[open] summary::after {
+	transform: rotate(180deg);
+}
+
+.os-icon {
+	width: 22px;
+	height: 22px;
+	flex: none;
+}
+
+a.download {
+	display: flex;
+	gap: 8px;
+	align-items: baseline;
+	padding: 12px 16px 12px 50px;
+	border-top: 1px solid var(--border);
+	color: var(--text);
+	text-decoration: none;
+}
+
+a.download:hover {
+	color: var(--accent);
+}
+
+a.download .sub,
+.version {
+	font-size: 0.875rem;
+	color: var(--muted);
+}
+
+.version {
+	margin-top: 16px;
+}
+
+.version a {
+	color: var(--accent);
+}
