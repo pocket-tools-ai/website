@@ -273,6 +273,20 @@ footer {
 	margin-top: 28px;
 }
 
+/* One download button: under the subtitle where there is room for the phone
+   beside the text, in the header where the phone comes under it. */
+@media (max-width: 819px) {
+	.hero-download {
+		display: none;
+	}
+}
+
+@media (min-width: 820px) {
+	.header-download {
+		display: none;
+	}
+}
+
 /* Stacked, on a phone: centred, with the drawn phone under the text. It is
    tighter and the phone's list card shorter, so the bubbles and the mic,
    the point of the drawing, show without scrolling. */
