@@ -3,8 +3,8 @@
 // applyLanguage() again for the text it adds.
 
 const english = {
-	tagline: 'Make exactly the tool you need.',
-	lead: 'And share it so everyone can take part.',
+	tagline: 'The tool you need, made to measure.',
+	lead: 'Share it, and let everyone take part.',
 	phone_title: 'My tools',
 	phone_home: 'Home',
 	phone_proposals: 'Proposals',
