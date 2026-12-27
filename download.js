@@ -18,10 +18,9 @@ const ASSET_MATCHERS = {
 	win_msi: [(name) => /\.msi$/i.test(name)],
 	linux_appimage: [(name) => /\.AppImage$/i.test(name)],
 	linux_deb: [(name) => /\.deb$/i.test(name)],
-	android: [
-		(name) => isInstallableApk(name) && /universal/i.test(name),
-		(name) => isInstallableApk(name) && /arm64/i.test(name),
-	],
+	android_arm64: [(name) => isInstallableApk(name) && /-arm64-/i.test(name)],
+	android_arm: [(name) => isInstallableApk(name) && /-arm-/i.test(name)],
+	android_universal: [(name) => isInstallableApk(name) && /universal/i.test(name)],
 };
 
 function assetUrls(release) {
@@ -81,6 +80,21 @@ async function macIsIntel() {
 	}
 }
 
+// Android browsers don't tell the CPU: Chrome leaves the architecture empty and
+// says "Linux armv81" everywhere. But V8 allows strings of 2^28 characters only
+// in its 64-bit builds. A phone that runs a 32-bit browser runs the 32-bit app,
+// whatever its CPU. Other engines have other limits: they get the universal APK.
+function androidApkSlot() {
+	const isV8 = /Chrome\//.test(navigator.userAgent);
+	if (!isV8 || /x86|i686/i.test(navigator.platform)) return 'android_universal';
+	try {
+		'a'.repeat(2 ** 28);
+		return 'android_arm64';
+	} catch {
+		return 'android_arm';
+	}
+}
+
 // Release data only ever goes in as properties and text, never as markup.
 function text(tag, key, catalanText, className) {
 	const element = document.createElement(tag);
@@ -129,9 +143,10 @@ async function primaryFor(os, urls) {
 			button(urls.linux_appimage, text('span', 'download_for_linux', 'Descarrega per a Linux')),
 		);
 	}
-	if (os === 'android' && urls.android) {
+	const apk = os === 'android' && (urls[androidApkSlot()] ?? urls.android_universal);
+	if (apk) {
 		return actions(
-			button(urls.android, text('span', 'download_for_android', 'Descarrega per a Android')),
+			button(apk, text('span', 'download_for_android', 'Descarrega per a Android')),
 		);
 	}
 	if (os === 'ios') {
