@@ -11,8 +11,6 @@ const english = {
 	install_body: "Change anything in any tool, even one you didn't make.",
 	share_title: 'Share it',
 	share_body: 'Send the link to anyone and use it together, on your phone or your computer.',
-	get_title: 'Start making your tools',
-	get_body: 'For Android, Mac, Windows and Linux.',
 	get_download: 'Download the app',
 	download_title: 'Download Eines de Butxaca',
 	download_loading: 'Finding the version for your device…',

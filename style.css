@@ -312,22 +312,6 @@ footer {
 	background: #8fd19e;
 }
 
-.closing {
-	text-align: center;
-	background: var(--bg-soft);
-	border: 0;
-	padding: 40px 24px;
-}
-
-.closing h2 {
-	margin-top: 0;
-}
-
-.closing .actions {
-	justify-content: center;
-	margin-bottom: 0;
-}
-
 /* Download page */
 
 .primary {
