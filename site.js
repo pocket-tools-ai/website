@@ -4,7 +4,7 @@
 
 const english = {
 	tagline: 'The tool you need, made to measure.',
-	lead: 'Share it, and let everyone take part.',
+	lead: 'Share it so everyone can take part.',
 	phone_question: 'What tool shall we make today?',
 	phone_request: '“I want a shopping list for home”',
 	get_download: 'Download the app',
