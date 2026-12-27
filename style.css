@@ -1,38 +1,24 @@
-/* The app's navy (THEME_COLOR in pocket-tools' App.svelte) and the logo's
-   palette. In dark mode the accent turns to a light tint of the navy, so
-   buttons and links keep their contrast on the dark background. */
+/* The app's navy (THEME_COLOR in pocket-tools' App.svelte) is the page, as
+   it is the icon's background, in light and dark mode alike; the button takes
+   the pocket's orange. */
 :root {
 	--navy: #1f2869;
 	--orange: #ff7a3d;
 	--yellow: #ffc53d;
 	--green: #2f9a48;
-	--bg: #fffaf1;
-	--bg-soft: #fff0d6;
-	--surface: #ffffff;
-	--text: #1b1f3b;
-	--muted: #5c6079;
-	--accent: var(--navy);
-	--accent-text: #ffffff;
-	--border: #ece3d2;
-	--shadow: 0 12px 32px rgba(31, 40, 105, 0.1);
+	--bg: var(--navy);
+	--bg-soft: #2a3480;
+	--surface: #273178;
+	--text: #ffffff;
+	--muted: #c3c8ec;
+	--accent: var(--orange);
+	--accent-text: var(--navy);
+	--border: #3a4593;
+	--shadow: 0 12px 32px rgba(5, 8, 30, 0.35);
 	--radius: 18px;
 	--page: 40rem;
 	--heading: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-	color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-	:root {
-		--bg: #11142e;
-		--bg-soft: #1f2660;
-		--surface: #1a1f45;
-		--text: #f4efe6;
-		--muted: #a7acc8;
-		--accent: #aab3f5;
-		--accent-text: #11142e;
-		--border: #2a3060;
-		--shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-	}
+	color-scheme: dark;
 }
 
 * {
@@ -273,20 +259,8 @@ footer {
 	width: 272px;
 	padding: 10px;
 	border-radius: 44px;
-	background: #12163a;
-	box-shadow: var(--shadow), 0 30px 60px rgba(31, 40, 105, 0.18);
-}
-
-@media (prefers-color-scheme: dark) {
-	.phone {
-		--screen: #161a3b;
-		--screen-text: #f4efe6;
-		--screen-muted: #a7acc8;
-		--bar: #1f2452;
-		--pill: #343c86;
-		background: #050716;
-		box-shadow: 0 0 0 1px #2a3060, 0 30px 60px rgba(0, 0, 0, 0.45);
-	}
+	background: #0b0e2a;
+	box-shadow: 0 30px 60px rgba(5, 8, 30, 0.5);
 }
 
 .phone-screen {
