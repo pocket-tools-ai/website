@@ -6,6 +6,6 @@
 </g>
 <path d="M202 495 H822 V734 Q822 770 788 784 L544 878 Q512 890 480 878 L236 784 Q202 770 202 734 Z" fill="#1F2869" stroke="#1F2869" stroke-width="42" stroke-linejoin="round"></path>
 <path d="M202 495 H822 V734 Q822 770 788 784 L544 878 Q512 890 480 878 L236 784 Q202 770 202 734 Z" fill="#FF7A3D" stroke="#FF7A3D" stroke-width="20" stroke-linejoin="round"></path>
-<path d="M512.0 837.2 Q491.0 837.2 470.0 829.1 L287.0 758.6 Q244.0 742.1 244.0 696.1 V541.0" fill="none" stroke="#1F2869" stroke-width="20" stroke-linecap="round" stroke-dasharray="42 48.94" stroke-dashoffset="21.0"></path>
-<path d="M512.0 837.2 Q533.0 837.2 554.0 829.1 L737.0 758.6 Q780.0 742.1 780.0 696.1 V541.0" fill="none" stroke="#1F2869" stroke-width="20" stroke-linecap="round" stroke-dasharray="42 48.94" stroke-dashoffset="21.0"></path>
+<path d="M512 837.2 Q491 837.2 470 829.1 L287 758.6 Q244 742.1 244 696.1 V585 Q244 541 288 541 H512" fill="none" stroke="#1F2869" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="42 48.94" stroke-dashoffset="21"></path>
+<path d="M512 837.2 Q533 837.2 554 829.1 L737 758.6 Q780 742.1 780 696.1 V585 Q780 541 736 541 H512" fill="none" stroke="#1F2869" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="42 48.94" stroke-dashoffset="21"></path>
 </svg>
