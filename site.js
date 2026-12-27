@@ -4,16 +4,14 @@
 
 const english = {
 	tagline: 'Little tools for your pocket.',
-	lead: 'Small everyday tools that you make with your coding agent and share with anyone you want.',
-	make_title: 'Make your tool',
-	make_body:
-		'Ask your coding agent (Claude, Cursor or whichever you use) for it, and tell it to follow these instructions:',
-	install_title: 'Install it by scanning a code',
-	install_body:
-		"When the tool is ready, the agent gives you a QR code. Scan it with your phone's camera and it opens in Eines de Butxaca.",
+	lead: 'Small everyday tools that you make by talking to the app and share with anyone you want.',
+	make_title: 'Ask for it',
+	make_body: 'Tell the app what you need, by voice or in writing, and it makes it for you.',
+	install_title: 'Make it yours',
+	install_body: "Change anything in any tool, even one you didn't make.",
 	share_title: 'Share it',
-	share_body: 'Pass the code to anyone you want, and they can use it too.',
-	get_title: 'Get the app',
+	share_body: 'Send the link to anyone and use it together, on your phone or your computer.',
+	get_title: 'Start making your tools',
 	get_body: 'For Android, Mac, Windows and Linux.',
 	get_download: 'Download the app',
 	download_title: 'Download Eines de Butxaca',
