@@ -32,27 +32,7 @@ const english = {
 	footer: 'Eines de Butxaca',
 };
 
-const LANGUAGE_KEY = 'language';
-
-function storedLanguage() {
-	try {
-		return localStorage.getItem(LANGUAGE_KEY);
-	} catch {
-		return null;
-	}
-}
-
-function storeLanguage(language) {
-	try {
-		localStorage.setItem(LANGUAGE_KEY, language);
-	} catch {
-		// Without storage the choice just lasts until the page is left.
-	}
-}
-
 function preferredLanguage() {
-	const stored = storedLanguage();
-	if (stored === 'ca' || stored === 'en') return stored;
 	for (const language of navigator.languages ?? [navigator.language]) {
 		if (language.startsWith('ca')) return 'ca';
 		if (language.startsWith('en')) return 'en';
@@ -69,18 +49,11 @@ function applyLanguage(language) {
 		catalan[key] ??= element.textContent;
 		element.textContent = language === 'en' ? english[key] : catalan[key];
 	}
-	const toggle = document.querySelector('.lang');
-	if (toggle) toggle.textContent = language === 'en' ? 'Català' : 'English';
 }
 
-let language = preferredLanguage();
+const language = preferredLanguage();
 applyLanguage(language);
 
-document.querySelector('.lang')?.addEventListener('click', () => {
-	language = language === 'en' ? 'ca' : 'en';
-	storeLanguage(language);
-	applyLanguage(language);
-});
 
 // Mirrors hash_in in einesdebutxaca's src-tauri/src/links.rs: the link names
 // the tool by the hash of its zip, in the tool parameter.
