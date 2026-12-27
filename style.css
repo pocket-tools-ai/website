@@ -1,24 +1,37 @@
+/* The app's navy (THEME_COLOR in pocket-tools' App.svelte) and the logo's
+   palette. In dark mode the accent turns to a light tint of the navy, so
+   buttons and links keep their contrast on the dark background. */
 :root {
-	--bg: #faf7f2;
+	--navy: #1f2869;
+	--orange: #ff7a3d;
+	--yellow: #ffc53d;
+	--green: #2f9a48;
+	--bg: #fffaf1;
+	--bg-soft: #fff0d6;
 	--surface: #ffffff;
-	--text: #1f1d1a;
-	--muted: #6b655c;
-	--accent: #c2410c;
+	--text: #1b1f3b;
+	--muted: #5c6079;
+	--accent: var(--navy);
 	--accent-text: #ffffff;
-	--border: #e7e1d8;
-	--radius: 14px;
+	--border: #ece3d2;
+	--shadow: 0 12px 32px rgba(31, 40, 105, 0.1);
+	--radius: 18px;
+	--page: 40rem;
+	--heading: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #171512;
-		--surface: #221f1b;
-		--text: #f2eee8;
-		--muted: #a59e93;
-		--accent: #fb923c;
-		--accent-text: #1a1206;
-		--border: #36312b;
+		--bg: #11142e;
+		--bg-soft: #1f2660;
+		--surface: #1a1f45;
+		--text: #f4efe6;
+		--muted: #a7acc8;
+		--accent: #aab3f5;
+		--accent-text: #11142e;
+		--border: #2a3060;
+		--shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 	}
 }
 
@@ -34,14 +47,18 @@ body {
 	background: var(--bg);
 	color: var(--text);
 	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-	line-height: 1.5;
+	line-height: 1.55;
+}
+
+body.landing {
+	--page: 60rem;
 }
 
 header,
 main,
 footer {
 	width: 100%;
-	max-width: 40rem;
+	max-width: var(--page);
 	margin: 0 auto;
 	padding: 0 16px;
 }
@@ -54,9 +71,19 @@ header {
 }
 
 .brand {
-	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-family: var(--heading);
+	font-weight: 800;
+	font-size: 1.0625rem;
 	color: var(--text);
 	text-decoration: none;
+}
+
+.brand img {
+	width: 32px;
+	height: 32px;
 }
 
 .lang {
@@ -76,6 +103,14 @@ main {
 	padding-bottom: 48px;
 }
 
+h1,
+h2,
+h3 {
+	font-family: var(--heading);
+	font-weight: 800;
+	letter-spacing: -0.01em;
+}
+
 h1 {
 	font-size: clamp(2rem, 7vw, 2.75rem);
 	line-height: 1.1;
@@ -83,12 +118,23 @@ h1 {
 }
 
 h2 {
-	font-size: 1.25rem;
+	font-size: 1.375rem;
+	line-height: 1.2;
 	margin: 40px 0 8px;
+}
+
+h3 {
+	font-size: 1.1875rem;
+	line-height: 1.25;
+	margin: 0 0 8px;
 }
 
 p {
 	margin: 0 0 16px;
+}
+
+a {
+	color: var(--accent);
 }
 
 .lead {
@@ -108,19 +154,30 @@ p {
 	background: var(--accent);
 	color: var(--accent-text);
 	text-decoration: none;
-	font-weight: 600;
-	padding: 12px 20px;
+	padding: 12px 22px;
 	border-radius: 999px;
 	border: 0;
 	font: inherit;
-	font-weight: 600;
+	font-weight: 700;
 	cursor: pointer;
+	box-shadow: var(--shadow);
+	transition: transform 0.15s;
+}
+
+.button:hover {
+	transform: translateY(-1px);
+}
+
+.button.big {
+	font-size: 1.125rem;
+	padding: 15px 30px;
 }
 
 .button.secondary {
 	background: transparent;
 	color: var(--text);
 	border: 1px solid var(--border);
+	box-shadow: none;
 }
 
 .actions {
@@ -128,38 +185,6 @@ p {
 	flex-wrap: wrap;
 	gap: 12px;
 	margin: 24px 0;
-}
-
-.hint {
-	font-size: 0.875rem;
-	color: var(--muted);
-}
-
-code {
-	font-size: 0.8125rem;
-	overflow-wrap: anywhere;
-	color: var(--muted);
-}
-
-footer {
-	padding-bottom: 24px;
-	font-size: 0.875rem;
-	color: var(--muted);
-}
-
-[hidden] {
-	display: none !important;
-}
-
-a.code {
-	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-	font-size: 1.05em;
-	padding: 0.2em 0.5em;
-	border-radius: 8px;
-	background: var(--surface);
-	border: 1px solid var(--border);
-	color: var(--accent);
-	text-decoration: none;
 }
 
 .actions .button {
@@ -175,6 +200,135 @@ a.code {
 	font-weight: 500;
 	opacity: 0.85;
 }
+
+code {
+	font-size: 0.8125rem;
+	overflow-wrap: anywhere;
+	color: var(--muted);
+}
+
+a.code {
+	display: inline-block;
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 0.875em;
+	padding: 0.25em 0.6em;
+	border-radius: 8px;
+	background: var(--bg);
+	border: 1px solid var(--border);
+	color: var(--accent);
+	text-decoration: none;
+	overflow-wrap: break-word;
+	max-width: 100%;
+}
+
+footer {
+	padding-bottom: 24px;
+	font-size: 0.875rem;
+	color: var(--muted);
+}
+
+[hidden] {
+	display: none !important;
+}
+
+/* Home page */
+
+.hero {
+	text-align: center;
+	padding: 8px 0 24px;
+}
+
+.hero-logo {
+	display: block;
+	width: 128px;
+	height: 128px;
+	margin: 0 auto 24px;
+	filter: drop-shadow(0 14px 28px rgba(31, 40, 105, 0.25));
+}
+
+.hero h1 {
+	font-size: clamp(2.5rem, 9vw, 3.75rem);
+	margin-bottom: 12px;
+}
+
+.promise {
+	font-family: var(--heading);
+	font-size: clamp(1.25rem, 4.5vw, 1.625rem);
+	font-weight: 700;
+	line-height: 1.3;
+	margin-bottom: 12px;
+}
+
+.hero .lead {
+	max-width: 32rem;
+	margin: 0 auto;
+}
+
+.hero .actions {
+	justify-content: center;
+	margin-top: 32px;
+}
+
+.steps {
+	display: grid;
+	gap: 16px;
+	margin: 56px 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 760px) {
+	.steps {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+.steps .card p:last-child {
+	margin-bottom: 0;
+}
+
+.step-number {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	margin-bottom: 16px;
+	border-radius: 50%;
+	font-family: var(--heading);
+	font-weight: 800;
+	font-size: 1.125rem;
+	color: var(--navy);
+}
+
+.steps li:nth-child(1) .step-number {
+	background: var(--yellow);
+}
+
+.steps li:nth-child(2) .step-number {
+	background: var(--orange);
+}
+
+.steps li:nth-child(3) .step-number {
+	background: #8fd19e;
+}
+
+.closing {
+	text-align: center;
+	background: var(--bg-soft);
+	border: 0;
+	padding: 40px 24px;
+}
+
+.closing h2 {
+	margin-top: 0;
+}
+
+.closing .actions {
+	justify-content: center;
+	margin-bottom: 0;
+}
+
+/* Download page */
 
 .primary {
 	min-height: 72px;
@@ -241,8 +395,4 @@ a.download .sub,
 
 .version {
 	margin-top: 16px;
-}
-
-.version a {
-	color: var(--accent);
 }

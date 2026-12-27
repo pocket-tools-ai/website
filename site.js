@@ -11,6 +11,8 @@ const english = {
 	install_title: 'Install it by scanning a code',
 	install_body:
 		"When the tool is ready, the agent gives you a QR code. Scan it with your phone's camera and it opens in Eines de Butxaca.",
+	share_title: 'Share it',
+	share_body: 'Pass the code to anyone you want, and they can use it too.',
 	get_title: 'Get the app',
 	get_body: 'For Android, Mac, Windows and Linux.',
 	get_download: 'Download the app',

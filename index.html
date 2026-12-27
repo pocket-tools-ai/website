@@ -8,29 +8,56 @@
 		<meta property="og:title" content="Eines de Butxaca" />
 		<meta property="og:description" content="Petites eines per a la teva butxaca." />
 		<meta property="og:url" content="https://einesdebutxaca.cat/" />
+		<meta name="theme-color" content="#1f2869" />
+		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" />
 		<link rel="stylesheet" href="/style.css" />
 	</head>
-	<body>
+	<body class="landing">
 		<header>
-			<a class="brand" href="/">Eines de Butxaca</a>
+			<a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32" />Eines de Butxaca</a>
 			<button class="lang" type="button">English</button>
 		</header>
 		<main>
-			<h1 data-i18n="tagline">Petites eines per a la teva butxaca.</h1>
-			<p class="lead" data-i18n="lead">Eines petites per al dia a dia, que fas amb el teu agent de programació i comparteixes amb qui vulguis.</p>
+			<section class="hero">
+				<img class="hero-logo" src="/icon.svg" alt="" width="128" height="128" />
+				<h1>Eines de Butxaca</h1>
+				<p class="promise" data-i18n="tagline">Petites eines per a la teva butxaca.</p>
+				<p class="lead" data-i18n="lead">Eines petites per al dia a dia, que fas amb el teu agent de programació i comparteixes amb qui vulguis.</p>
+				<div class="actions">
+					<a class="button big" href="/download/" data-i18n="get_download">Descarrega l'app</a>
+				</div>
+			</section>
 
-			<h2 data-i18n="make_title">Fes la teva eina</h2>
-			<p data-i18n="make_body">Demana-la al teu agent de programació (Claude, Cursor o el que facis servir) i digues-li que segueixi aquestes instruccions:</p>
-			<p><a class="code" href="/agents.md">einesdebutxaca.cat/agents.md</a></p>
+			<ol class="steps">
+				<li class="card">
+					<span class="step-number" aria-hidden="true">1</span>
+					<h3 data-i18n="make_title">Fes la teva eina</h3>
+					<p data-i18n="make_body">Demana-la al teu agent de programació (Claude, Cursor o el que facis servir) i digues-li que segueixi aquestes instruccions:</p>
+					<p><a class="code" href="/agents.md">einesdebutxaca.cat/agents.md</a></p>
+				</li>
+				<li class="card">
+					<span class="step-number" aria-hidden="true">2</span>
+					<h3 data-i18n="install_title">Instal·la-la escanejant un codi</h3>
+					<p data-i18n="install_body">Quan l'eina estigui feta, l'agent et donarà un codi QR. Escaneja'l amb la càmera del telèfon i s'obrirà a Eines de Butxaca.</p>
+				</li>
+				<li class="card">
+					<span class="step-number" aria-hidden="true">3</span>
+					<h3 data-i18n="share_title">Comparteix-la</h3>
+					<p data-i18n="share_body">Passa el codi a qui vulguis i també la podrà fer servir.</p>
+				</li>
+			</ol>
 
-			<h2 data-i18n="install_title">Instal·la-la escanejant un codi</h2>
-			<p data-i18n="install_body">Quan l'eina estigui feta, l'agent et donarà un codi QR. Escaneja'l amb la càmera del telèfon i s'obrirà a Eines de Butxaca.</p>
-
-			<h2 id="app" data-i18n="get_title">Aconsegueix l'app</h2>
-			<p data-i18n="get_body">Per a Android, Mac, Windows i Linux.</p>
-			<div class="actions">
-				<a class="button" href="/download/" data-i18n="get_download">Descarrega l'app</a>
-			</div>
+			<section id="app" class="card closing">
+				<h2 data-i18n="get_title">Aconsegueix l'app</h2>
+				<p class="lead" data-i18n="get_body">Per a Android, Mac, Windows i Linux.</p>
+				<div class="actions">
+					<a class="button big" href="/download/" data-i18n="get_download">Descarrega l'app</a>
+				</div>
+			</section>
 		</main>
 		<footer data-i18n="footer">Eines de Butxaca</footer>
 		<script src="/site.js"></script>
