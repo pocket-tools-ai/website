@@ -224,6 +224,59 @@ a {
 	text-align: center;
 }
 
+.steps {
+	counter-reset: step;
+	list-style: none;
+	padding: 0;
+	margin: 24px 0;
+	display: grid;
+	gap: 12px;
+}
+
+.steps li {
+	counter-increment: step;
+}
+
+.step {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 16px 20px;
+	font-size: 1.0625rem;
+	color: var(--text);
+}
+
+a.step {
+	text-decoration: none;
+	font-weight: 700;
+	border-color: var(--accent);
+	box-shadow: var(--shadow);
+	transition: transform 0.15s, background 0.15s;
+}
+
+a.step:hover {
+	transform: translateY(-1px);
+	background: var(--bg-soft);
+}
+
+.step::before {
+	content: counter(step);
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	border-radius: 50%;
+	background: var(--accent);
+	color: var(--accent-text);
+	font-family: var(--heading);
+	font-weight: 800;
+}
+
+
 .button small {
 	display: block;
 	font-size: 0.8125rem;

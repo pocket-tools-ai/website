@@ -6,6 +6,10 @@ const RELEASES_API =
 	'https://api.github.com/repos/pocket-tools-ai/pocket-tools/releases?per_page=15';
 const RELEASES_PAGE = 'https://github.com/pocket-tools-ai/pocket-tools/releases';
 
+// Play lets only the group's members opt in to testing, so joining comes first.
+const PLAY_TESTERS_GROUP = 'https://groups.google.com/g/pockettools-testers';
+const PLAY_TESTING_OPT_IN = 'https://play.google.com/apps/testing/ai.pockettools.pockettools';
+
 // tauri-action names the desktop builds pocket-tools_<version>_<arch>…, and
 // Gradle the Android ones app-<abi>-release.apk. An APK without the signing
 // key comes out as …-release-unsigned.apk, which Android refuses to install.
@@ -56,7 +60,10 @@ async function fetchNewestRelease() {
 }
 
 // iPadOS says it is a Mac; the touch points give it away.
+// ?os=android (or mac, win, linux, ios) previews another device's page.
 function detectOS() {
+	const forced = new URLSearchParams(location.search).get('os');
+	if (['mac', 'win', 'linux', 'android', 'ios'].includes(forced)) return forced;
 	const ua = navigator.userAgent || '';
 	if (/Windows/i.test(ua)) return 'win';
 	if (/Android/i.test(ua)) return 'android';
@@ -77,21 +84,6 @@ async function macIsIntel() {
 		return architecture === 'x86';
 	} catch {
 		return false;
-	}
-}
-
-// Android browsers don't tell the CPU: Chrome leaves the architecture empty and
-// says "Linux armv81" everywhere. But V8 allows strings of 2^28 characters only
-// in its 64-bit builds. A phone that runs a 32-bit browser runs the 32-bit app,
-// whatever its CPU. Other engines have other limits: they get the universal APK.
-function androidApkSlot() {
-	const isV8 = /Chrome\//.test(navigator.userAgent);
-	if (!isV8 || /x86|i686/i.test(navigator.platform)) return 'android_universal';
-	try {
-		'a'.repeat(2 ** 28);
-		return 'android_arm64';
-	} catch {
-		return 'android_arm';
 	}
 }
 
@@ -124,6 +116,32 @@ function actions(...buttons) {
 	return row;
 }
 
+// Each link opens in a new tab, so the steps stay here to come back to.
+function step(key, catalanText, href) {
+	const item = document.createElement('li');
+	const card = document.createElement(href ? 'a' : 'div');
+	card.className = 'step';
+	if (href) {
+		card.href = href;
+		card.target = '_blank';
+		card.rel = 'noopener';
+	}
+	card.append(text('span', key, catalanText));
+	item.append(card);
+	return item;
+}
+
+function playTesterSteps() {
+	const steps = document.createElement('ol');
+	steps.className = 'steps';
+	steps.append(
+		step('android_step_group', "Uneix-te al grup de provadors de l'app", PLAY_TESTERS_GROUP),
+		step('android_step_opt_in', 'Clica «Converteix-te en verificador»', PLAY_TESTING_OPT_IN),
+		step('android_step_install', "Instal·la l'app des de l'enllaç de Play Store d'aquella pàgina"),
+	);
+	return steps;
+}
+
 async function primaryFor(os, urls) {
 	if (os === 'mac' && (urls.mac_arm || urls.mac_intel)) {
 		const intelFirst = (await macIsIntel()) && urls.mac_intel;
@@ -143,12 +161,6 @@ async function primaryFor(os, urls) {
 			button(urls.linux_appimage, text('span', 'download_for_linux', 'Descarrega per a Linux')),
 		);
 	}
-	const apk = os === 'android' && (urls[androidApkSlot()] ?? urls.android_universal);
-	if (apk) {
-		return actions(
-			button(apk, text('span', 'download_for_android', 'Descarrega per a Android')),
-		);
-	}
 	if (os === 'ios') {
 		return text('p', 'download_ios_soon', 'Aviat per a iPhone i iPad.', 'lead');
 	}
@@ -158,11 +170,18 @@ async function primaryFor(os, urls) {
 async function showDownloads() {
 	const primary = document.getElementById('primary');
 	const platforms = document.getElementById('platforms');
+	const os = detectOS();
+	// The Play Store needs no GitHub release, so its steps show even when none loads.
+	if (os === 'android') {
+		primary.replaceChildren(playTesterSteps());
+		applyLanguage(language);
+	}
 
 	let release;
 	try {
 		release = await fetchNewestRelease();
 	} catch {
+		if (os === 'android') return;
 		primary.replaceChildren(
 			actions(button(RELEASES_PAGE, text('span', 'download_on_github', 'Descarrega-la de GitHub'))),
 		);
@@ -170,6 +189,7 @@ async function showDownloads() {
 		return;
 	}
 	if (!release) {
+		if (os === 'android') return;
 		primary.replaceChildren(
 			text('p', 'download_soon', 'Aviat la podràs descarregar aquí.', 'lead'),
 		);
@@ -188,9 +208,11 @@ async function showDownloads() {
 	}
 	document.getElementById('version').textContent = release.tag_name ?? '';
 
-	const picked = await primaryFor(detectOS(), urls);
-	if (picked) primary.replaceChildren(picked);
-	else primary.hidden = true;
+	if (os !== 'android') {
+		const picked = await primaryFor(os, urls);
+		if (picked) primary.replaceChildren(picked);
+		else primary.hidden = true;
+	}
 	platforms.hidden = false;
 	applyLanguage(language);
 }
