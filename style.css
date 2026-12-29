@@ -766,3 +766,22 @@ a.download .sub,
 .version {
 	margin-top: 16px;
 }
+
+/* Privacy policy */
+
+.policy h3 {
+	margin-top: 24px;
+}
+
+.policy ul {
+	margin: 0 0 16px;
+	padding-left: 1.25rem;
+}
+
+.policy li {
+	margin-bottom: 6px;
+}
+
+footer a {
+	color: var(--muted);
+}

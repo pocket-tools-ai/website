@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ca">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Privadesa · Eines de Butxaca</title>
+		<meta name="description" content="Quines dades fa servir Eines de Butxaca, per a què, amb qui es comparteixen i com demanar que s'esborrin." />
+		<meta property="og:title" content="Privadesa · Eines de Butxaca" />
+		<meta property="og:url" content="https://einesdebutxaca.cat/privacy/" />
+		<meta name="theme-color" content="#1f2869" />
+		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap" />
+		<link rel="stylesheet" href="/style.css" />
+	</head>
+	<body>
+		<header>
+			<a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32" />Eines de Butxaca</a>
+		</header>
+		<main class="policy">
+			<article data-lang="ca">
+				<h1>Política de privadesa</h1>
+				<p class="lead">Darrera actualització: 29 de desembre de 2026</p>
+
+				<p>Aquesta política explica quines dades fa servir l'app Eines de Butxaca (també anomenada Pocket Tools, <code>ai.pockettools.pockettools</code> a Google Play), per a què, amb qui es comparteixen, quant de temps es guarden i com pots demanar que s'esborrin. Val per a l'app a Android, Mac, Windows i Linux, i per als enllaços per compartir eines.</p>
+
+				<h2>Qui en és responsable</h2>
+				<p>Guillem Cordoba és el responsable del tractament de les dades. Per a qualsevol pregunta o petició sobre la teva privadesa, escriu a <a href="mailto:support@pockettools.ai">support@pockettools.ai</a>.</p>
+
+				<h2>En poques paraules</h2>
+				<ul>
+					<li>No hi ha anuncis, ni analítiques, ni identificador publicitari, i no venem cap dada.</li>
+					<li>No et demanem el correu, el telèfon ni cap contrasenya per fer servir l'app.</li>
+					<li>El micròfon només s'obre quan tu ho demanes. La veu va a un servei extern que la transcriu (vegeu més avall).</li>
+					<li>El que escrius a les eines se sincronitza a través del nostre servidor. Les parts privades hi van xifrades d'extrem a extrem; la resta, no. Qui té l'enllaç d'una eina la pot veure.</li>
+					<li>Pots demanar que esborrem les teves dades escrivint a <a href="mailto:support@pockettools.ai">support@pockettools.ai</a>.</li>
+				</ul>
+
+				<h2>Quines dades fem servir i per a què</h2>
+
+				<h3>Un identificador del teu dispositiu</h3>
+				<p>La primera vegada que obres l'app, el dispositiu crea un parell de claus. La clau pública és el teu identificador: signa el que escrius perquè ningú no es pugui fer passar per tu. La clau privada es queda al dispositiu. Amb aquesta clau l'app obre un compte anònim al nostre servidor, sense nom, correu ni telèfon, per poder-hi guardar i rebre les dades de les eines.</p>
+
+				<h3>El teu nom i la teva foto</h3>
+				<p>Si escrius un nom o poses una foto al teu perfil, es guarden xifrats d'extrem a extrem: el nostre servidor no els pot llegir. Si deixes que una eina els faci servir (l'app t'ho pregunta abans), aquella eina en guarda una còpia que veuen les persones que la fan servir amb tu. Si després li treus el permís, l'eina deixa de rebre els canvis, però la còpia que ja tenia s'hi queda.</p>
+
+				<h3>El que escrius a les eines</h3>
+				<p>Les eines guarden el que hi escrius (per exemple, els articles d'una llista de la compra) i ho sincronitzen amb els dispositius de les persones amb qui les comparteixes, directament entre dispositius i a través del nostre servidor, perquè les dades arribin encara que l'altre dispositiu estigui apagat.</p>
+				<ul>
+					<li>Les parts que una eina marca com a privades, el teu perfil i la llista de les teves eines i permisos viatgen i es guarden <strong>xifrades d'extrem a extrem</strong>: només les poden llegir els dispositius que en formen part.</li>
+					<li>La resta es guarda al servidor <strong>sense xifrar d'extrem a extrem</strong> (sí que va xifrada pel camí). El servidor la pot llegir, i també qualsevol persona que tingui l'enllaç de l'eina o els seus identificadors. No hi posis informació delicada si l'eina no la guarda com a privada.</li>
+				</ul>
+				<p>Quan dos dispositius es connecten directament, es veuen l'adreça IP l'un a l'altre. A la mateixa xarxa local es troben anunciant-se a la xarxa; per internet, la connexió pot passar per un servidor de retransmissió d'n0 (vegeu més avall), que veu les adreces IP però no el contingut, que va xifrat.</p>
+
+				<h3>Enllaços per compartir</h3>
+				<p>Quan comparteixes una eina tries si l'enllaç porta les dades o va buit. Si porta les dades, qualsevol persona que tingui l'enllaç pot veure l'eina i les seves dades no privades en un navegador, només per llegir, encara que no tingui l'app. Les parts privades no s'hi mostren mai. El servidor que mostra aquestes pàgines guarda una còpia temporal de l'eina i fa servir l'adreça IP de qui la visita per evitar abusos.</p>
+
+				<h3>L'editor d'eines amb IA</h3>
+				<p>Quan demanes una eina o un canvi, el que demanes i el codi de l'eina s'envien a través del nostre servidor a Anthropic (el model Claude), que escriu el codi. També s'hi envien els noms i les funcions de les teves altres eines, perquè les pugui fer servir, i els resultats de les proves que l'editor fa amb dades inventades. <strong>Les dades de les teves eines no s'hi envien</strong>, amb una excepció: si toques «Arregla-ho» després d'un error, s'hi envien els missatges d'error, que poden citar alguna dada. El model també pot cercar al web i llegir repositoris públics de GitHub. El nostre servidor no guarda el contingut de les converses; només en registra dades tècniques (quant ha durat cada petició, si ha fallat).</p>
+
+				<h3>La veu i el micròfon</h3>
+				<p>L'app fa servir el micròfon (permís <code>RECORD_AUDIO</code>) només quan tu obres l'editor per veu. Mentre hi parles, l'àudio s'envia a ElevenLabs, que el transcriu i respon amb veu; el text del que demanes passa després a l'editor com s'explica a dalt. ElevenLabs guarda la conversa segons la seva política; nosaltres en guardem només l'identificador i el cost.</p>
+				<p>Una eina també pot fer servir el micròfon si li dones permís. Aquest àudio es queda dins l'eina, al dispositiu: les eines no poden connectar-se a internet.</p>
+
+				<h3>Notificacions</h3>
+				<p>Al mòbil, l'app es registra a Firebase Cloud Messaging de Google i guarda al nostre servidor aquell identificador de notificacions i la llista de les eines que segueix, per avisar-te quan algú hi escriu. L'avís no porta el contingut: el dispositiu es descarrega les dades i crea la notificació ell mateix. Mentre l'editor treballa, l'app mostra una notificació fixa per no aturar-se. Pots desactivar les notificacions a la configuració del sistema.</p>
+
+				<h3>Inici de sessió i subscripció</h3>
+				<p>Si l'app et demana iniciar sessió o subscriure't per fer servir l'editor amb IA, ho fas amb el teu compte de Google. Del compte només en guardem una empremta (hash) del número de compte, no pas el nom ni el correu. Les compres es fan amb Google Play: guardem el comprovant de compra per verificar-lo amb Google, i el consum de l'editor (crèdits i data) durant uns 60 dies. Google no ens dona mai les dades de la teva targeta.</p>
+
+				<h3>Informes d'error i comentaris</h3>
+				<p>Si l'app falla, et proposa enviar un informe. <strong>No s'envia res si no toques «Envia».</strong> L'informe va a Sentry i inclou l'error, la versió de l'app, el model i el sistema del dispositiu i el registre (log) de l'app, que pot contenir enllaços a les teves eines, els seus noms i coses que hi has escrit. Els comentaris que ens envies des de l'app hi van igual, amb el registre. Si no l'envies, l'informe s'esborra.</p>
+
+				<h3>Instal·lació des d'un enllaç</h3>
+				<p>Si instal·les l'app des de l'enllaç d'una eina, l'app llegeix una vegada la informació de referència de Google Play per obrir-te aquella eina. Aquesta informació es fa servir només al dispositiu i no s'envia enlloc.</p>
+
+				<h3>Registres dels servidors</h3>
+				<p>Com qualsevol servei d'internet, els servidors que fem servir registren dades tècniques de les connexions, com l'adreça IP i l'hora, per funcionar i evitar abusos.</p>
+
+				<h2>Què no fem</h2>
+				<ul>
+					<li>No mostrem anuncis ni fem servir l'identificador publicitari.</li>
+					<li>No fem servir eines d'analítica ni de seguiment, i les analítiques de Firebase estan desactivades.</li>
+					<li>No venem ni llogam dades a ningú.</li>
+					<li>No demanem la ubicació, els contactes, la càmera ni els teus fitxers. Si poses una foto al perfil, la tries tu amb el selector del sistema.</li>
+				</ul>
+
+				<h2>Amb qui es comparteixen les dades</h2>
+				<p>Només amb els serveis que fan funcionar l'app, per a allò que s'explica a dalt:</p>
+				<ul>
+					<li><strong>Supabase</strong>: el nostre servidor, on es guarden i sincronitzen les dades de les eines, els comptes anònims, els identificadors de notificacions i les subscripcions.</li>
+					<li><strong>Anthropic</strong>: el model d'IA que escriu les eines.</li>
+					<li><strong>ElevenLabs</strong>: la veu de l'editor.</li>
+					<li><strong>Google</strong>: les notificacions (Firebase Cloud Messaging), l'inici de sessió i les compres (Google Play).</li>
+					<li><strong>Sentry</strong>: els informes d'error que decideixes enviar.</li>
+					<li><strong>n0</strong>: la retransmissió de connexions entre dispositius.</li>
+					<li><strong>DigitalOcean</strong>: el servidor que mostra les eines compartides al navegador.</li>
+					<li><strong>GitHub</strong>: l'editor hi llegeix repositoris públics, sense cap compte; GitHub veu l'adreça IP.</li>
+				</ul>
+				<p>I, és clar, amb les persones amb qui comparteixes una eina, i amb qui tingui el seu enllaç. Alguns d'aquests serveis són fora de la Unió Europea, sobretot als Estats Units; en aquests casos les dades es transfereixen amb les garanties que aquests proveïdors ofereixen, com les clàusules contractuals tipus de la Comissió Europea. També podríem haver de comunicar dades si la llei ens hi obliga.</p>
+
+				<h2>Base legal</h2>
+				<ul>
+					<li><strong>Prestar el servei que demanes</strong>: sincronitzar les eines, fer-les amb IA, enviar notificacions i gestionar la subscripció.</li>
+					<li><strong>El teu consentiment</strong>: el micròfon, compartir el teu perfil amb una eina i enviar informes d'error. Pots retirar-lo quan vulguis.</li>
+					<li><strong>El nostre interès legítim</strong>: mantenir el servei segur i evitar abusos amb els registres dels servidors.</li>
+				</ul>
+
+				<h2>Quant de temps les guardem</h2>
+				<ul>
+					<li>Les dades de les eines, el compte anònim i els comprovants de compra: fins que demanes que s'esborrin.</li>
+					<li>El consum de l'editor: uns 60 dies.</li>
+					<li>Els identificadors de notificacions: fins que Google ens diu que ja no són vàlids, per exemple quan desinstal·les l'app.</li>
+					<li>La còpia del servidor que mostra eines al navegador: s'esborra si ningú no hi entra en una setmana.</li>
+					<li>Les converses de veu, els informes d'error i els registres: el temps que fixa cada proveïdor.</li>
+				</ul>
+
+				<h2>Com esborrar les teves dades</h2>
+				<p>Si esborres una eina, s'esborra del teu dispositiu; les persones amb qui l'havies compartit en conserven la seva còpia. Si desinstal·les l'app, s'esborren les dades del dispositiu, inclosa la teva clau. Si tens activada la còpia de seguretat d'Android, Android pot haver-ne guardat una còpia al teu compte de Google, que pots esborrar des de la configuració de Google.</p>
+				<p>Per esborrar les dades del nostre servidor (el compte anònim, el que has escrit a les eines, els identificadors de notificacions i les dades de la subscripció), escriu a <a href="mailto:support@pockettools.ai">support@pockettools.ai</a> amb l'assumpte «Esborrar les meves dades». T'ajudarem a trobar l'identificador del teu dispositiu i ho esborrarem en un termini màxim de 30 dies. Tingues en compte que no podem esborrar les còpies que tenen els dispositius de les persones amb qui has compartit eines. Les subscripcions es cancel·len des de Google Play.</p>
+
+				<h2>Els teus drets</h2>
+				<p>Pots demanar accedir a les teves dades, rectificar-les, esborrar-les, limitar-ne o oposar-te'n al tractament, i rebre-les en un format portable, escrivint a <a href="mailto:support@pockettools.ai">support@pockettools.ai</a>. Si creus que no hem tractat bé les teves dades, pots presentar una reclamació a l'Agència Espanyola de Protecció de Dades (<a href="https://www.aepd.es">aepd.es</a>) o a l'autoritat de protecció de dades del teu país.</p>
+
+				<h2>Seguretat</h2>
+				<p>Totes les connexions van xifrades, les dades privades es xifren d'extrem a extrem, tot el que escrius va signat amb la clau del teu dispositiu, i les eines s'executen aïllades, sense accés a internet. Cap sistema no és perfectament segur, però hi posem tot l'esforç.</p>
+
+				<h2>Infants</h2>
+				<p>L'app no està pensada per a menors de 14 anys i no en recollim dades conscientment. Si creus que un infant ens ha donat dades, escriu-nos i les esborrarem.</p>
+
+				<h2>Canvis</h2>
+				<p>Si canviem aquesta política, n'actualitzarem la data a dalt, i si el canvi és important t'ho farem saber a l'app.</p>
+			</article>
+
+			<article data-lang="en" hidden>
+				<h1>Privacy policy</h1>
+				<p class="lead">Last updated: 29 December 2026</p>
+
+				<p>This policy explains what data the Eines de Butxaca app (also called Pocket Tools, <code>ai.pockettools.pockettools</code> on Google Play) uses, what for, who it is shared with, how long it is kept and how you can have it deleted. It covers the app on Android, Mac, Windows and Linux, and the links for sharing tools.</p>
+
+				<h2>Who is responsible</h2>
+				<p>Guillem Cordoba is the data controller. For any question or request about your privacy, write to <a href="mailto:support@pockettools.ai">support@pockettools.ai</a>.</p>
+
+				<h2>In short</h2>
+				<ul>
+					<li>There are no ads, no analytics and no advertising ID, and we sell no data.</li>
+					<li>We don't ask for your email, phone number or a password to use the app.</li>
+					<li>The microphone only opens when you ask it to. Your voice goes to an outside service that transcribes it (see below).</li>
+					<li>What you write in tools syncs through our server. Private parts are end-to-end encrypted; the rest is not. Anyone with a tool's link can see it.</li>
+					<li>You can ask us to delete your data by writing to <a href="mailto:support@pockettools.ai">support@pockettools.ai</a>.</li>
+				</ul>
+
+				<h2>What data we use and why</h2>
+
+				<h3>An identifier for your device</h3>
+				<p>The first time you open the app, your device creates a key pair. The public key is your identifier: it signs what you write so nobody can pass themselves off as you. The private key stays on the device. With this key the app opens an anonymous account on our server, with no name, email or phone number, so it can store and receive the tools' data there.</p>
+
+				<h3>Your name and photo</h3>
+				<p>If you type a name or add a photo to your profile, they are stored end-to-end encrypted: our server cannot read them. If you let a tool use them (the app asks you first), that tool keeps a copy that the people using it with you can see. If you later take the permission away, the tool stops getting updates, but the copy it already had stays.</p>
+
+				<h3>What you write in tools</h3>
+				<p>Tools keep what you write in them (for example, the items on a shopping list) and sync it with the devices of the people you share them with, directly between devices and through our server, so the data arrives even when the other device is off.</p>
+				<ul>
+					<li>The parts a tool marks as private, your profile and the list of your tools and permissions travel and are stored <strong>end-to-end encrypted</strong>: only the devices that belong to them can read them.</li>
+					<li>The rest is stored on the server <strong>without end-to-end encryption</strong> (it is encrypted in transit). The server can read it, and so can anyone who has the tool's link or its identifiers. Don't put sensitive information in a tool unless the tool keeps it private.</li>
+				</ul>
+				<p>When two devices connect directly, they see each other's IP address. On the same local network they find each other by announcing themselves on it; over the internet, the connection may go through a relay run by n0 (see below), which sees the IP addresses but not the content, which is encrypted.</p>
+
+				<h3>Sharing links</h3>
+				<p>When you share a tool you choose whether the link carries its data or is empty. If it carries the data, anyone with the link can see the tool and its non-private data in a browser, read-only, even without the app. Private parts are never shown. The server that shows these pages keeps a temporary copy of the tool and uses visitors' IP addresses to prevent abuse.</p>
+
+				<h3>The AI tool editor</h3>
+				<p>When you ask for a tool or a change, your request and the tool's code are sent through our server to Anthropic (the Claude model), which writes the code. The names and functions of your other tools are sent too, so it can use them, and so are the results of the tests the editor runs on made-up data. <strong>Your tools' data is not sent</strong>, with one exception: if you tap "Fix it" after an error, the error messages are sent, and they can quote some data. The model can also search the web and read public GitHub repositories. Our server does not keep the content of these conversations; it only logs technical details (how long each request took, whether it failed).</p>
+
+				<h3>Voice and the microphone</h3>
+				<p>The app uses the microphone (the <code>RECORD_AUDIO</code> permission) only when you open the voice editor. While you speak, the audio is sent to ElevenLabs, which transcribes it and answers out loud; the text of your request then goes to the editor as described above. ElevenLabs keeps the conversation under its own policy; we keep only its identifier and its cost.</p>
+				<p>A tool can also use the microphone if you give it permission. That audio stays inside the tool, on your device: tools cannot connect to the internet.</p>
+
+				<h3>Notifications</h3>
+				<p>On phones, the app registers with Google's Firebase Cloud Messaging and stores that notification identifier on our server, with the list of tools it follows, so it can tell you when someone writes in them. The push carries no content: your device downloads the data and builds the notification itself. While the editor is working, the app shows an ongoing notification so it isn't stopped. You can turn notifications off in your system settings.</p>
+
+				<h3>Sign-in and subscription</h3>
+				<p>If the app asks you to sign in or subscribe to use the AI editor, you do so with your Google account. From that account we keep only a fingerprint (hash) of its account number, not your name or email. Purchases go through Google Play: we keep the purchase receipt to verify it with Google, and the editor's usage (credits and date) for about 60 days. Google never gives us your card details.</p>
+
+				<h3>Error reports and feedback</h3>
+				<p>If the app hits an error, it offers to send a report. <strong>Nothing is sent unless you tap "Send".</strong> The report goes to Sentry and includes the error, the app version, your device's model and operating system, and the app's log, which can contain links to your tools, their names and things you wrote in them. Feedback you send from the app goes the same way, with the log. If you don't send it, the report is deleted.</p>
+
+				<h3>Installing from a link</h3>
+				<p>If you install the app from a tool's link, the app reads Google Play's install referrer once to open that tool for you. This information is used only on your device and is not sent anywhere.</p>
+
+				<h3>Server logs</h3>
+				<p>Like any internet service, the servers we use log technical details of connections, such as IP address and time, to run and to prevent abuse.</p>
+
+				<h2>What we don't do</h2>
+				<ul>
+					<li>We don't show ads or use the advertising ID.</li>
+					<li>We don't use analytics or tracking tools, and Firebase analytics is turned off.</li>
+					<li>We don't sell or rent data to anyone.</li>
+					<li>We don't ask for your location, contacts, camera or files. If you add a profile photo, you pick it yourself with the system picker.</li>
+				</ul>
+
+				<h2>Who data is shared with</h2>
+				<p>Only with the services that make the app work, for what is described above:</p>
+				<ul>
+					<li><strong>Supabase</strong>: our server, where tools' data, anonymous accounts, notification identifiers and subscriptions are stored and synced.</li>
+					<li><strong>Anthropic</strong>: the AI model that writes the tools.</li>
+					<li><strong>ElevenLabs</strong>: the editor's voice.</li>
+					<li><strong>Google</strong>: notifications (Firebase Cloud Messaging), sign-in and purchases (Google Play).</li>
+					<li><strong>Sentry</strong>: the error reports you choose to send.</li>
+					<li><strong>n0</strong>: relaying connections between devices.</li>
+					<li><strong>DigitalOcean</strong>: the server that shows shared tools in a browser.</li>
+					<li><strong>GitHub</strong>: the editor reads public repositories there, without any account; GitHub sees the IP address.</li>
+				</ul>
+				<p>And, of course, with the people you share a tool with, and with whoever has its link. Some of these services are outside the European Union, mainly in the United States; in those cases data is transferred under the safeguards those providers offer, such as the European Commission's standard contractual clauses. We may also have to disclose data if the law requires it.</p>
+
+				<h2>Legal basis</h2>
+				<ul>
+					<li><strong>Providing the service you ask for</strong>: syncing tools, making them with AI, sending notifications and managing your subscription.</li>
+					<li><strong>Your consent</strong>: the microphone, sharing your profile with a tool and sending error reports. You can withdraw it at any time.</li>
+					<li><strong>Our legitimate interest</strong>: keeping the service secure and preventing abuse, with server logs.</li>
+				</ul>
+
+				<h2>How long we keep it</h2>
+				<ul>
+					<li>Tools' data, the anonymous account and purchase receipts: until you ask for them to be deleted.</li>
+					<li>The editor's usage: about 60 days.</li>
+					<li>Notification identifiers: until Google tells us they are no longer valid, for example after you uninstall the app.</li>
+					<li>The browser viewer's copy of a tool: deleted when nobody opens it for a week.</li>
+					<li>Voice conversations, error reports and logs: as long as each provider keeps them.</li>
+				</ul>
+
+				<h2>How to delete your data</h2>
+				<p>Deleting a tool removes it from your device; the people you shared it with keep their copy. Uninstalling the app removes its data from the device, including your key. If Android backup is on, Android may have saved a copy to your Google account, which you can delete from your Google settings.</p>
+				<p>To delete your data from our server (the anonymous account, what you wrote in tools, notification identifiers and subscription records), write to <a href="mailto:support@pockettools.ai">support@pockettools.ai</a> with the subject "Delete my data". We'll help you find your device's identifier and delete it within 30 days at most. Note that we can't delete the copies held on the devices of people you shared tools with. Subscriptions are cancelled from Google Play.</p>
+
+				<h2>Your rights</h2>
+				<p>You can ask to access your data, correct it, delete it, restrict or object to its processing, and receive it in a portable format, by writing to <a href="mailto:support@pockettools.ai">support@pockettools.ai</a>. If you think we haven't handled your data properly, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es">aepd.es</a>) or to the data protection authority in your country.</p>
+
+				<h2>Security</h2>
+				<p>All connections are encrypted, private data is end-to-end encrypted, everything you write is signed with your device's key, and tools run isolated, with no internet access. No system is perfectly secure, but we do our best.</p>
+
+				<h2>Children</h2>
+				<p>The app is not meant for children under 14 and we don't knowingly collect their data. If you believe a child has given us data, write to us and we'll delete it.</p>
+
+				<h2>Changes</h2>
+				<p>If we change this policy, we'll update the date at the top, and if the change is significant we'll let you know in the app.</p>
+			</article>
+		</main>
+		<footer><span data-i18n="footer">Eines de Butxaca</span> · <a href="/privacy/" data-i18n="footer_privacy">Privadesa</a></footer>
+		<script src="/site.js"></script>
+	</body>
+</html>

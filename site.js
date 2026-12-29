@@ -41,6 +41,7 @@ const english = {
 	missing_body: 'The address may be mistyped, or the page may have moved.',
 	missing_home: 'Go to the home page',
 	footer: 'Eines de Butxaca',
+	footer_privacy: 'Privacy',
 };
 
 function preferredLanguage() {
@@ -59,6 +60,11 @@ function applyLanguage(language) {
 		const key = element.dataset.i18n;
 		catalan[key] ??= element.textContent;
 		element.textContent = language === 'en' ? english[key] : catalan[key];
+	}
+	// Long pages with links inside, like privacy/, are written out in both
+	// languages instead of swapped string by string.
+	for (const element of document.querySelectorAll('[data-lang]')) {
+		element.hidden = element.dataset.lang !== language;
 	}
 }
 
