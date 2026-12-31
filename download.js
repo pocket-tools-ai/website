@@ -7,7 +7,7 @@ const RELEASES_API =
 const RELEASES_PAGE = 'https://github.com/pocket-tools-ai/pocket-tools/releases';
 
 // Play lets only the group's members opt in to testing, so joining comes first.
-const PLAY_TESTERS_GROUP = 'https://groups.google.com/g/pockettools-testers';
+const PLAY_TESTERS_GROUP = 'https://groups.google.com/g/pockettools-testers/about';
 const PLAY_TESTING_OPT_IN = 'https://play.google.com/apps/testing/ai.pockettools.pockettools';
 
 // tauri-action names the desktop builds pocket-tools_<version>_<arch>…, and
